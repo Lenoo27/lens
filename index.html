@@ -1,0 +1,25 @@
+using UnityEngine;
+
+public class HandRotateWeb : MonoBehaviour
+{
+    private float rotationSpeed = 0.2f;
+
+    void Update()
+    {
+        // التحكم باللمس (الموبايل) أو الماوس (الويب)
+        if (Input.touchCount > 0)
+        {
+            Touch touch = Input.GetTouch(0);
+            if (touch.phase == TouchPhase.Moved)
+            {
+                float rotY = touch.deltaPosition.x * rotationSpeed;
+                transform.Rotate(Vector3.up, -rotY, Space.World);
+            }
+        }
+        else if (Input.GetMouseButton(0))
+        {
+            float rotY = Input.GetAxis("Mouse X") * 5f;
+            transform.Rotate(Vector3.up, -rotY, Space.World);
+        }
+    }
+}
